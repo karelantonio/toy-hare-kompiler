@@ -65,7 +65,7 @@ int main(int argc, char **args) {
 
         if(tokens[lex_cnt].tag == TK_ERROR){
             printf("Lex error at character: %ld\n", tokens[lex_cnt].start);
-            printf("Near: %5s...\n", buf.buf + tokens[lex_cnt].start);
+            printf("Near: %.5s...\n", buf.buf + tokens[lex_cnt].start);
             printf("Hex code: 0x%02X\n", buf.buf[tokens[lex_cnt].start]);
             exit(EXIT_FAILURE);
         }else if(tokens[lex_cnt].tag == TK_EOF){
