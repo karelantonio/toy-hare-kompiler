@@ -131,6 +131,14 @@ const char* lex_strtok(struct lex_tk* tk) {
     case TK_PIPEPIPEEQ: return "TK_PIPEPIPEEQ";
     case TK_RBRAC: return "TK_RBRAC";
     case TK_TILDE: return "TK_TILDE";
+    case TK_ATTR_FINI: return "TK_ATTR_FINI";
+    case TK_ATTR_INIT: return "TK_ATTR_INIT";
+    case TK_ATTR_OFFSET: return "TK_ATTR_OFFSET";
+    case TK_ATTR_PACKED: return "TK_ATTR_PACKED";
+    case TK_ATTR_SYMBOL: return "TK_ATTR_SYMBOL";
+    case TK_ATTR_TEST: return "TK_ATTR_TEST";
+    case TK_ATTR_THREADLOCAL: return "TK_ATTR_THREADLOCAL";
+    case TK_ATTR_INVALID: return "TK_ATTR_INVALID";
     default: return "Unknown token";
     }
 }

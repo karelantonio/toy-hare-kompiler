@@ -19,6 +19,9 @@ bool lex_opers(struct buffer* b, struct lex_tk* tk);
 /* Reduce the spaces in the buffer */
 bool lex_spaces(struct buffer* b, struct lex_tk* tk);
 
+/* Reduce attributes in the buffer */
+bool lex_attrs(struct buffer* b, struct lex_tk* tk);
+
 
 struct lex_tk lex(struct buffer* b) {
     struct lex_tk tk;
@@ -39,6 +42,11 @@ struct lex_tk lex(struct buffer* b) {
 
     b->pos = pos; /* reset state */
     if(lex_comment(b, &tk)){
+        return tk;
+    }
+
+    b->pos = pos;
+    if(lex_attrs(b, &tk)){
         return tk;
     }
 

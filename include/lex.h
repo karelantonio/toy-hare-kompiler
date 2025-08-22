@@ -151,7 +151,17 @@ enum lex_kind {
     TK_PIPEPIPE,    /* ||   */
     TK_PIPEPIPEEQ,  /* ||=  */
     TK_RBRAC,   /* }    */
-    TK_TILDE    /* ~    */
+    TK_TILDE,   /* ~    */
+
+    /* Attributes */
+    TK_ATTR_FINI,
+    TK_ATTR_INIT,
+    TK_ATTR_OFFSET,
+    TK_ATTR_PACKED,
+    TK_ATTR_SYMBOL,
+    TK_ATTR_TEST,
+    TK_ATTR_THREADLOCAL,
+    TK_ATTR_INVALID
 };
 
 struct lex_tk {
