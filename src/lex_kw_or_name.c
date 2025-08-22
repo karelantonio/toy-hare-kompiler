@@ -2,6 +2,13 @@
 #include <buffer.h>
 #include <lex.h>
 
+#define CHECK_TERMINAL(b,tk) \
+    c=buffer_peek(b);\
+    if( ('a'<=c&&c<='z')||('A'<=c&&c<='Z')||c=='_'||('0'<=c&&c<='9') )\
+        goto name;\
+    else {};
+
+
 bool lex_kw_or_name(struct buffer* b, struct lex_tk* tk) {
     int16_t c;
     size_t start = b->pos;
@@ -33,6 +40,7 @@ bool lex_kw_or_name(struct buffer* b, struct lex_tk* tk) {
     }
 
 st_1: /* _ */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK__;
     goto done;
 
@@ -59,6 +67,7 @@ st_4: /* def */
     switch(c){
     case 'e': buffer_consume(b); goto st_5;
     default:
+        CHECK_TERMINAL(b,tk);
         tk->tag = TK_DEF;
         goto done;
     }
@@ -72,6 +81,7 @@ st_5: /* defe */
     }
 
 st_6: /* defer */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_DEFER;
     goto done;
 
@@ -100,6 +110,7 @@ st_9: /* delet */
     }
 
 st_10: /* delete */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_DELETE;
     goto done;
 
@@ -120,6 +131,7 @@ st_12: /* don */
     }
 
 st_13: /* done */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_DONE;
     goto done;
 
@@ -150,6 +162,7 @@ st_16: /* els */
     }
 
 st_17: /* else */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_ELSE;
     goto done;
 
@@ -170,6 +183,7 @@ st_19: /* enu */
     }
 
 st_20: /* enum */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_ENUM;
     goto done;
 
@@ -206,6 +220,7 @@ st_24: /* expor */
     }
 
 st_25: /* export */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_EXPORT;
     goto done;
 
@@ -231,6 +246,7 @@ st_27: /* f3 */
     }
 
 st_28: /* f32 */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_F32;
     goto done;
 
@@ -243,6 +259,7 @@ st_29: /* f6 */
     }
 
 st_30: /* f64 */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_F64;
     goto done;
 
@@ -271,10 +288,12 @@ st_33: /* fals */
     }
 
 st_34: /* false */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_FALSE;
     goto done;
 
 st_35: /* fn */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_FN;
     goto done;
 
@@ -287,6 +306,7 @@ st_36: /* fo */
     }
 
 st_37: /* for */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_FOR;
     goto done;
 
@@ -307,6 +327,7 @@ st_39: /* fre */
     }
 
 st_40: /* free */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_FREE;
     goto done;
 
@@ -333,6 +354,7 @@ st_42: /* i1 */
     }
 
 st_43: /* i16 */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_I16;
     goto done;
 
@@ -345,6 +367,7 @@ st_44: /* i3 */
     }
 
 st_45: /* i32 */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_I32;
     goto done;
 
@@ -357,14 +380,17 @@ st_46: /* i6 */
     }
 
 st_47: /* i64 */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_I64;
     goto done;
 
 st_48: /* i8 */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_I8;
     goto done;
 
 st_49: /* if */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_IF;
     goto done;
 
@@ -402,14 +428,17 @@ st_53: /* inser */
     }
 
 st_54: /* insert */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_INSERT;
     goto done;
 
 st_55: /* int */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_INT;
     goto done;
 
 st_56: /* is */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_IS;
     goto done;
 
@@ -431,10 +460,12 @@ st_58: /* le */
     }
 
 st_59: /* len */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_LEN;
     goto done;
 
 st_60: /* let */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_LET;
     goto done;
 
@@ -471,6 +502,7 @@ st_64: /* matc */
     }
 
 st_65: /* match */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_MATCH;
     goto done;
 
@@ -508,6 +540,7 @@ st_69: /* neve */
     }
 
 st_70: /* never */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_NEVER;
     goto done;
 
@@ -532,6 +565,7 @@ st_73: /* null */
     switch(c){
     case 'a': buffer_consume(b); goto st_74;
     default:
+        CHECK_TERMINAL(b,tk);
         tk->tag = TK_NULL;
         goto done;
     }
@@ -561,6 +595,7 @@ st_76: /* nullabl */
     }
 
 st_77: /* nullable */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_NULLABLE;
     goto done;
 
@@ -606,6 +641,7 @@ st_82: /* offse */
     }
 
 st_83: /* offset */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_OFFSET;
     goto done;
 
@@ -642,6 +678,7 @@ st_87: /* opaqu */
     }
 
 st_88: /* opaque */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_OPAQUE;
     goto done;
 
@@ -687,6 +724,7 @@ st_93: /* retur */
     }
 
 st_94: /* return */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_RETURN;
     goto done;
 
@@ -707,6 +745,7 @@ st_96: /* run */
     }
 
 st_97: /* rune */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_RUNE;
     goto done;
 
@@ -737,6 +776,7 @@ st_100: /* siz */
     }
 
 st_101: /* size */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_SIZE;
     goto done;
 
@@ -774,6 +814,7 @@ st_105: /* stati */
     }
 
 st_106: /* static */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_STATIC;
     goto done;
 
@@ -782,6 +823,7 @@ st_107: /* str */
     switch(c){
     case 'u': buffer_consume(b); goto st_108;
     default:
+        CHECK_TERMINAL(b,tk);
         tk->tag = TK_STR;
         goto done;
     }
@@ -803,6 +845,7 @@ st_109: /* struc */
     }
 
 st_110: /* struct */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_STRUCT;
     goto done;
 
@@ -839,6 +882,7 @@ st_114: /* switc */
     }
 
 st_115: /* switch */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_SWITCH;
     goto done;
 
@@ -868,6 +912,7 @@ st_118: /* tru */
     }
 
 st_119: /* true */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_TRUE;
     goto done;
 
@@ -888,6 +933,7 @@ st_121: /* typ */
     }
 
 st_122: /* type */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_TYPE;
     goto done;
 
@@ -914,6 +960,7 @@ st_124: /* u1 */
     }
 
 st_125: /* u16 */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_U16;
     goto done;
 
@@ -926,6 +973,7 @@ st_126: /* u3 */
     }
 
 st_127: /* u32 */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_U32;
     goto done;
 
@@ -938,10 +986,12 @@ st_128: /* u6 */
     }
 
 st_129: /* u64 */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_U64;
     goto done;
 
 st_130: /* u8 */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_U8;
     goto done;
 
@@ -966,6 +1016,7 @@ st_133: /* uint */
     switch(c){
     case 'p': buffer_consume(b); goto st_134;
     default:
+        CHECK_TERMINAL(b,tk);
         tk->tag = TK_UINT;
         goto done;
     }
@@ -987,6 +1038,7 @@ st_135: /* uintpt */
     }
 
 st_136: /* uintptr */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_UINTPTR;
     goto done;
 
@@ -1015,6 +1067,7 @@ st_139: /* unio */
     }
 
 st_140: /* union */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_UNION;
     goto done;
 
@@ -1027,6 +1080,7 @@ st_141: /* us */
     }
 
 st_142: /* use */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_USE;
     goto done;
 
@@ -1067,6 +1121,7 @@ st_146: /* vaar */
     }
 
 st_147: /* vaarg */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_VAARG;
     goto done;
 
@@ -1087,6 +1142,7 @@ st_149: /* vaen */
     }
 
 st_150: /* vaend */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_VAEND;
     goto done;
 
@@ -1115,6 +1171,7 @@ st_153: /* valis */
     }
 
 st_154: /* valist */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_VALIST;
     goto done;
 
@@ -1151,6 +1208,7 @@ st_158: /* vastar */
     }
 
 st_159: /* vastart */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_VASTART;
     goto done;
 
@@ -1171,6 +1229,7 @@ st_161: /* voi */
     }
 
 st_162: /* void */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_VOID;
     goto done;
 
@@ -1207,6 +1266,7 @@ st_166: /* yiel */
     }
 
 st_167: /* yield */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_YIELD;
     goto done;
 

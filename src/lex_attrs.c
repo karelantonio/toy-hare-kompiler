@@ -2,6 +2,13 @@
 #include <buffer.h>
 #include <lex.h>
 
+#define CHECK_TERMINAL(b,tk) \
+    c=buffer_peek(b);\
+    if( ('a'<=c&&c<='z')||('A'<=c&&c<='Z')||c=='_'||('0'<=c&&c<='9') )\
+        goto invalid_attr;\
+    else {};
+
+
 bool lex_attrs(struct buffer* b, struct lex_tk* tk) {
     int16_t c;
     int32_t start = b->pos;
@@ -56,6 +63,7 @@ st_4: /* @fin */
     }
 
 st_5: /* @fini */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_ATTR_FINI;
     goto done;
 
@@ -84,6 +92,7 @@ st_8: /* @ini */
     }
 
 st_9: /* @init */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_ATTR_INIT;
     goto done;
 
@@ -128,6 +137,7 @@ st_14: /* @offse */
     }
 
 st_15: /* @offset */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_ATTR_OFFSET;
     goto done;
 
@@ -172,6 +182,7 @@ st_20: /* @packe */
     }
 
 st_21: /* @packed */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_ATTR_PACKED;
     goto done;
 
@@ -216,6 +227,7 @@ st_26: /* @symbo */
     }
 
 st_27: /* @symbol */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_ATTR_SYMBOL;
     goto done;
 
@@ -245,6 +257,7 @@ st_30: /* @tes */
     }
 
 st_31: /* @test */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_ATTR_TEST;
     goto done;
 
@@ -321,6 +334,7 @@ st_40: /* @threadloca */
     }
 
 st_41: /* @threadlocal */
+    CHECK_TERMINAL(b,tk);
     tk->tag = TK_ATTR_THREADLOCAL;
     goto done;
 
