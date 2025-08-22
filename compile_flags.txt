@@ -1,0 +1,5 @@
+-I
+include
+--std=c89
+-Wpedantic
+-Wall
