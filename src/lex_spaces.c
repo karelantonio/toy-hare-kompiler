@@ -12,7 +12,6 @@ bool lex_spaces(struct buffer* b, struct lex_tk* tk) {
         case ' ':
         case '\n':
         case '\t':
-        case '\r':
             /* XXX: Consider parsing utf-8 characters */
             cnt += 1;
             buffer_consume(b);
