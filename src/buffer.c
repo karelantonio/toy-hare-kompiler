@@ -43,6 +43,7 @@ enum buffer_result buffer_feed(struct buffer* b, const char* s, size_t siz) {
         /* There was no memory left */
         return NOMEM;
     }
+    b->buf = p;
     memcpy(b->buf+b->len, s, siz);
     b->len += siz;
     return OK;
